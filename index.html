@@ -60,6 +60,7 @@ async function fetchGitHubStars(repo, elementId) {
 // 页面加载时获取star数量
 window.addEventListener('load', function() {
     fetchGitHubStars('lightorigins/Light-O1', 'lighto1-stars');
+    fetchGitHubStars('lightorigins/LightNav-0', 'lightnav-stars');
     // fetchGitHubStars('WenjiaWang0312/EmbodMocap', 'embodmocap-stars');
     // fetchGitHubStars('OpenDriveLab/AMS', 'ams-stars');
     // fetchGitHubStars('zju3dv/MotionStreamer', 'motionstreamer-stars');
@@ -117,10 +118,21 @@ window.addEventListener('load', function() {
     </p>
 </div>
 
-<div style="display: flex">
-    <p>
-        Currently, I'm having fun scaling Physical AI at <a href="https://www.lightorigins.com/en" target="_blank">Light Origins</a>.
-    </p>
+<div class="bio-experience">
+    <div class="bio-entry">
+        <div class="bio-org">
+            <a href="https://www.lightorigins.com/en" target="_blank" rel="noopener">Light Origins</a>
+            <span class="bio-dates">Since <time datetime="2025-06">Jun 2025</time></span>
+        </div>
+        <span>Scaling autoregressive foundation models for Physical&nbsp;AI</span>
+    </div>
+    <div class="bio-entry">
+        <div class="bio-org">
+            Shanghai AI Lab
+            <span class="bio-dates"><time datetime="2023-09">Sep 2023</time> to <time datetime="2025-06">Jun 2025</time></span>
+        </div>
+        <span>Computer graphics and physics-based character control with <a href="https://wangjingbo1219.github.io/" target="_blank" rel="noopener">Jingbo&nbsp;Wang</a></span>
+    </div>
 </div>
 
 <!--
@@ -199,20 +211,23 @@ window.addEventListener('load', function() {
 
 <div class="publication_container project-centered">
     <div class="publication_image">
+        <a class="api-badge" href="https://platform-docs.lightorigins.cn/en/models/manipulation/" target="_blank" rel="noopener" aria-label="API Access for LightManip-0">API Access</a>
         <img src="images/lightmanip-0-cover.jpg" alt="LightManip-0 cover">
     </div>
     <div class="publication_title">
       <p>
         LightManip-<span style="font-family: Arial, Helvetica, sans-serif;">0</span>: The Shape of Physical Intelligence<br>
-        Light Origins Team<br>
+        Light Origins Team <span class="project-role">Core Contributor</span><br>
         Tech Report, 2026<br>
         [<a href="https://www.lightorigins.com/en/blog/lightmanip-0" target="_blank" rel="noopener">Project Page</a>]
+        [<a href="https://playground.lightorigins.com/" target="_blank" rel="noopener">Playground</a>]
       </p>
     </div>
 </div>
 
 <div class="publication_container project-centered">
     <div class="publication_image">
+        <a class="api-badge" href="https://platform-docs.lightorigins.cn/en/models/motion/" target="_blank" rel="noopener" aria-label="API Access for Light-O1-Preview">API Access</a>
         <div class="lighto1-cover-crop">
             <img src="images/light-o1-cover.jpg" alt="Light-O1 cover">
         </div>
@@ -228,10 +243,34 @@ window.addEventListener('load', function() {
     <div class="publication_title">
       <p>
         Light-O1: Scaling Whole-Body Intelligence with Human Action Pretraining<br>
-        Light Origins Team<br>
+        Light Origins Team <span class="project-role">Core Contributor</span><br>
         Tech Report, 2026<br>
         [<a href="https://www.lightorigins.com/en/blog/light-o1" target="_blank">Project Page</a>]
-        [<a href="https://github.com/lightorigins/Light-O1" target="_blank">Code</a>]
+        [<a href="https://huggingface.co/spaces/LightOriginsHQ/Light-O1-Preview-playground" target="_blank" rel="noopener">Playground</a>]
+      </p>
+    </div>
+</div>
+
+<div class="publication_container project-centered">
+    <div class="publication_image">
+        <a class="api-badge" href="https://platform-docs.lightorigins.cn/en/models/navigation/" target="_blank" rel="noopener" aria-label="API Access for LightNav-0.5">API Access</a>
+        <img src="images/lightnav-cover.jpg" alt="LightNav-0 cover">
+        <br>
+        <div style="display: flex; justify-content: center; align-items: center; margin-top: 8px;">
+          <a href="https://github.com/lightorigins/LightNav-0" target="_blank" aria-label="LightNav-0 GitHub stars" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+            <svg style="width: 16px; height: 16px; vertical-align: middle; margin-right: 4px; margin-top: 1px;" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+            </svg> <span id="lightnav-stars">?</span>
+          </a>
+        </div>
+    </div>
+    <div class="publication_title">
+      <p>
+        LightNav-<span style="font-family: Arial, Helvetica, sans-serif;">0</span>: Eliciting VLM Spatial Intelligence for Generalist Embodied Navigation</br>
+        Light Origins Team <span class="project-role">Contributor</span><br>
+        Tech Report, 2026</br>
+        [<a href="https://www.lightorigins.com/en/blog/lightnav-0" target="_blank">Project Page</a>]
+        [<a href="https://huggingface.co/spaces/LightOriginsHQ/lightnav-0-navigation-demo" target="_blank" rel="noopener">Playground</a>]
       </p>
     </div>
 </div>
@@ -243,7 +282,7 @@ window.addEventListener('load', function() {
     <div class="publication_title">
       <p>
         Light REACT: Building Resilient Whole-Body Intelligence for Scalable Deployment<br>
-        Light Origins Team<br>
+        Light Origins Team <span class="project-role">Project Lead</span><br>
         Tech Report, 2026<br>
         [<a href="https://www.lightorigins.com/en/blog/light-react" target="_blank">Project Page</a>]
       </p>
