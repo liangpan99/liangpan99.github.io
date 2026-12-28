@@ -39,39 +39,7 @@
     }
 </script>
 
-</style>
-
-</head>
-
-<script>
-// 获取GitHub star数量的函数
-async function fetchGitHubStars(repo, elementId) {
-    try {
-        const response = await fetch(`https://api.github.com/repos/${repo}`);
-        const data = await response.json();
-        const stars = data.stargazers_count;
-        document.getElementById(elementId).textContent = stars;
-    } catch (error) {
-        console.error('Error fetching GitHub stars:', error);
-        document.getElementById(elementId).textContent = '?';
-    }
-}
-
-// 页面加载时获取star数量
-window.addEventListener('load', function() {
-    fetchGitHubStars('lightorigins/Light-O1', 'lighto1-stars');
-    fetchGitHubStars('lightorigins/LightNav-0', 'lightnav-stars');
-    // fetchGitHubStars('WenjiaWang0312/EmbodMocap', 'embodmocap-stars');
-    // fetchGitHubStars('OpenDriveLab/AMS', 'ams-stars');
-    // fetchGitHubStars('zju3dv/MotionStreamer', 'motionstreamer-stars');
-    fetchGitHubStars('liangpan99/TokenHSI', 'tokenhsi-stars');
-    // fetchGitHubStars('liangpan99/InterScene', 'interscene-stars');
-    // fetchGitHubStars('liangpan99/SamCon', 'samcon-stars');
-});
-</script>
-
-</head>
-
+<script type="module" src="js/profile.js"></script>
 </head>
 
 <body>
@@ -98,9 +66,27 @@ window.addEventListener('load', function() {
                     <span>WeChat: Puzzling123</span>
                 </p>
 
-                <p class="profile-links">
-                    [<a href="https://scholar.google.com/citations?user=B5rO1jcAAAAJ&hl=en" target="_blank">Google Scholar</a>][<a href="https://github.com/liangpan99" target="_blank">Github</a>][<a href="https://x.com/liangpan_t" target="_blank">X (Twitter)</a>][<a href="https://www.linkedin.com/in/liang-pan-1327612b7/" target="_blank">Linkedin</a>]
-                </p>
+                <nav class="profile-links" aria-label="Profiles">
+                    <a class="profile-link" href="https://scholar.google.com/citations?user=B5rO1jcAAAAJ&amp;hl=en" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 8 12 1l12 7v10h-2V9.2L12 15zM5 13.3l7 4 7-4v5L12 22l-7-3.7z"/></svg>
+                        <span class="profile-sr">Google Scholar</span>
+                        <span class="profile-number" id="profile-citations">600</span> <span class="profile-unit">citations</span>
+                    </a>
+                    <a class="profile-link" href="https://github.com/liangpan99" target="_blank" rel="noopener" title="Stars across TokenHSI, Light-O1, LightNav-0, SamCon and InterScene">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="scale(1.5)"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></g></svg>
+                        <span class="profile-sr">GitHub</span>
+                        <span class="profile-number" id="profile-stars">1,838</span> <span class="profile-unit">stars</span>
+                    </a>
+                    <a class="profile-link" href="https://x.com/liangpan_t" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h6.5l5.1 7.2L20 2h2l-7.5 8.5L22.6 22h-6.4l-5.6-8L3.5 22H1.4l8.2-9.3zM5 3.5l12 17h2.6l-12-17z" fill-rule="evenodd"/></svg>
+                        <span class="profile-sr">X</span>
+                        <span class="profile-number" id="profile-followers">1,131</span> <span class="profile-unit">followers</span>
+                    </a>
+                    <a class="profile-link" href="https://www.linkedin.com/in/liang-pan-1327612b7/" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM5 9h3v10H5zM4.8 6a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0-3.4 0ZM10 9h3v1.4c1.9-2.8 7-2.1 7 2.8V19h-3v-5.2c0-3-4-3-4 0V19h-3z"/></svg>
+                        LinkedIn
+                    </a>
+                </nav>
 
 			</td>
 			<td width="25%">
@@ -124,14 +110,14 @@ window.addEventListener('load', function() {
             <a href="https://www.lightorigins.com/en" target="_blank" rel="noopener">Light Origins</a>
             <span class="bio-dates">Since <time datetime="2025-06">Jun 2025</time></span>
         </div>
-        <span>Scaling autoregressive foundation models for Physical&nbsp;AI</span>
+        <span>Robot Manipulation and Humanoid Behavior Foundation Models</span>
     </div>
     <div class="bio-entry">
         <div class="bio-org">
             Shanghai AI Lab
             <span class="bio-dates"><time datetime="2023-09">Sep 2023</time> to <time datetime="2025-06">Jun 2025</time></span>
         </div>
-        <span>Computer graphics and physics-based character control with <a href="https://wangjingbo1219.github.io/" target="_blank" rel="noopener">Jingbo&nbsp;Wang</a></span>
+        <span>Computer Graphics and Character Animation with <a href="https://wangjingbo1219.github.io/" target="_blank" rel="noopener">Jingbo&nbsp;Wang</a></span>
     </div>
 </div>
 
@@ -236,7 +222,7 @@ window.addEventListener('load', function() {
           <a href="https://github.com/lightorigins/Light-O1" target="_blank" aria-label="Light-O1 GitHub stars" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
             <svg style="width: 16px; height: 16px; vertical-align: middle; margin-right: 4px; margin-top: 1px;" viewBox="0 0 16 16" fill="currentColor">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-            </svg> <span id="lighto1-stars">?</span>
+            </svg> <span id="lighto1-stars">205</span>
           </a>
         </div>
     </div>
@@ -260,15 +246,15 @@ window.addEventListener('load', function() {
           <a href="https://github.com/lightorigins/LightNav-0" target="_blank" aria-label="LightNav-0 GitHub stars" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
             <svg style="width: 16px; height: 16px; vertical-align: middle; margin-right: 4px; margin-top: 1px;" viewBox="0 0 16 16" fill="currentColor">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-            </svg> <span id="lightnav-stars">?</span>
+            </svg> <span id="lightnav-stars">867</span>
           </a>
         </div>
     </div>
     <div class="publication_title">
       <p>
-        LightNav-<span style="font-family: Arial, Helvetica, sans-serif;">0</span>: Eliciting VLM Spatial Intelligence for Generalist Embodied Navigation</br>
+        LightNav-<span style="font-family: Arial, Helvetica, sans-serif;">0</span>: Eliciting VLM Spatial Intelligence for Generalist Embodied Navigation<br>
         Light Origins Team <span class="project-role">Contributor</span><br>
-        Tech Report, 2026</br>
+        Tech Report, 2026<br>
         [<a href="https://www.lightorigins.com/en/blog/lightnav-0" target="_blank">Project Page</a>]
         [<a href="https://huggingface.co/spaces/LightOriginsHQ/lightnav-0-navigation-demo" target="_blank" rel="noopener">Playground</a>]
       </p>
@@ -361,7 +347,7 @@ window.addEventListener('load', function() {
           <a href="https://github.com/liangpan99/TokenHSI" target="_blank" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
             <svg style="width: 16px; height: 16px; vertical-align: middle; margin-right: 4px; margin-top: 1px;" viewBox="0 0 16 16" fill="currentColor">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-            </svg> <span id="tokenhsi-stars">?</span>
+            </svg> <span id="tokenhsi-stars">578</span>
           </a>
         </div>
     </div>

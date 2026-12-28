@@ -1,0 +1,32 @@
+name: Refresh profile stats
+
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/profile-stats.yml'
+      - '.github/scripts/**'
+      - 'js/profile.js'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: node --test .github/scripts/profile.test.mjs
+      - name: Refresh the public JSON snapshot
+        run: bash .github/scripts/publish-stats.sh
